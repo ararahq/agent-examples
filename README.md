@@ -1,4 +1,15 @@
-# SMS and email for AI agents with Arara
+# WhatsApp, SMS and email for AI agents with AraraHQ
+
+## Delivery updates via WhatsApp or SMS
+
+[Run a Node.js delivery example](./examples/whatsapp-sms/) with one API, simulated webhooks and no account. Follow one order from a customer’s channel preference through a duplicate job, delivery and reply. See [what to do if WhatsApp times out](./examples/whatsapp-sms/retries.md) before considering SMS.
+
+```sh
+node examples/whatsapp-sms/delivery.mjs whatsapp
+node examples/whatsapp-sms/delivery.mjs sms
+```
+
+## Pickup previews for OpenAI and Claude
 
 A shopper asks, “Can you text me when my order is ready?” The agent requests an SMS preview. Your application checks the order, verifies permission, and prepares the notice. The customer's phone number stays out of the tool result.
 
