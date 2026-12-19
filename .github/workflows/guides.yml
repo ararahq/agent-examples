@@ -1,0 +1,78 @@
+name: Reviewed delivery guides
+
+on:
+  schedule:
+    - cron: '42 * * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Validate without publishing
+        type: boolean
+        required: true
+        default: true
+
+permissions: {}
+concurrency:
+  group: delivery-guide-main
+  cancel-in-progress: false
+
+jobs:
+  examples:
+    if: github.repository == 'ararahq/agent-examples' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - name: Test both channels without credentials
+        run: env -i PATH="$PATH" python3 -I .github/scripts/publish.py test
+
+  guide:
+    needs: examples
+    if: github.repository == 'ararahq/agent-examples' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: write
+      pull-requests: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - name: Request temporary access to the reviewed guide
+        id: auth
+        uses: aws-actions/configure-aws-credentials@61815dcd50bd041e203e49132bacad1fd04d2708 # v5
+        with:
+          role-to-assume: ${{ secrets.ARARA_GUIDES_ROLE }}
+          aws-region: us-east-1
+          mask-aws-account-id: true
+          output-credentials: true
+          output-env-credentials: false
+          role-duration-seconds: 900
+          retry-max-attempts: 3
+      - name: Fetch the approved publication packet
+        env:
+          BUCKET: ${{ secrets.ARARA_GUIDES_BUCKET }}
+          AWS_ACCESS_KEY_ID: ${{ steps.auth.outputs.aws-access-key-id }}
+          AWS_SECRET_ACCESS_KEY: ${{ steps.auth.outputs.aws-secret-access-key }}
+          AWS_SESSION_TOKEN: ${{ steps.auth.outputs.aws-session-token }}
+        run: |
+          umask 077
+          aws s3api get-object --region us-east-1 --bucket "$BUCKET" \
+            --key publication/current.json "$RUNNER_TEMP/guide.json" > /dev/null
+      - name: Verify and publish only reviewed Markdown
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MODE: ${{ (github.event_name == 'schedule' || inputs.dry_run == false) && 'publish' || 'dry-run' }}
+        run: python3 -I .github/scripts/publish.py "$MODE" "$RUNNER_TEMP/guide.json"
+      - name: Remove the packet
+        if: always()
+        run: rm -f -- "$RUNNER_TEMP/guide.json"
