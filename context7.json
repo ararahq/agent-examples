@@ -1,0 +1,5 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "AraraHQ WhatsApp, SMS and Email Examples for AI Agents",
+  "description": "Offline Node.js examples for the Arara messaging API. Preview SMS and email with OpenAI function calling or Claude tool use. Test WhatsApp reply windows, duplicate jobs and delivery events with fictional orders."
+}
