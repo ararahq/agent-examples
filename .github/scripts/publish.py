@@ -85,17 +85,23 @@ def prepare(packet):
     require(guide.name not in before and f"[{packet['title']}]".lower() not in before.lower(),
             'Already linked.')
     channel = packet['check']
-    footer = f"""## Reproduce the example
+    footer = f"""## Run the offline checks
 
-From [the delivery example](../README.md), run these commands with Node.js 22 or newer.
+From [the delivery example directory](../README.md), run the test suite with Node.js 22 or later. It checks both successful deliveries and cases where the application must stop before sending.
 
 ```sh
-node delivery.mjs {channel}
 node --test delivery.test.mjs
 ```
 
-Look for a final delivery state of `delivered` and an inbound count of one.
-The simulation runs offline with synthetic data. Its state lasts for one process.
+## Compare with a successful delivery
+
+This separate demo always starts with valid consent and a fictional customer. It illustrates a successful delivery even when the guide above describes a blocked request.
+
+```sh
+node delivery.mjs {channel}
+```
+
+Only the demo should end with `delivery: 'delivered'` and `inboundCount: 1`. Neither command sends a real message.
 """
     GUIDES.mkdir(exist_ok=True)
     guide.write_text(f"# {packet['title']}\n\n{packet['body']}\n\n{footer}", encoding='utf-8')
