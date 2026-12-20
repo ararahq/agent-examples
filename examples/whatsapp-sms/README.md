@@ -34,3 +34,7 @@ The in-memory guard ends when the process exits. In a service, atomically reserv
 This example omits authentication and webhook transport. Only feed verified events to `onVerifiedEvent`. Verify signatures on the original bytes upstream, validate account and environment, persist and deduplicate deliveries, and buffer events arriving before acceptance. Real integrations should handle all supported statuses and possible inbound routes.
 
 See the AraraHQ guides for [WhatsApp](https://ararahq.io/guides/whatsapp) and [SMS](https://ararahq.io/guides/sms).
+
+## Delivery guides
+
+- [WhatsApp window check before send](./guides/whatsapp-window-check.md)
