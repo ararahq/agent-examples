@@ -38,3 +38,4 @@ See the AraraHQ guides for [WhatsApp](https://ararahq.io/guides/whatsapp) and [S
 ## Delivery guides
 
 - [WhatsApp window check before send](./guides/whatsapp-window-check.md)
+- [Confirm channel consent before sending](./guides/confirm-channel-consent-before-sending.md)
