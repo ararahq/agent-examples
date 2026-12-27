@@ -1,5 +1,13 @@
 # WhatsApp, SMS and email for AI agents with AraraHQ
 
+## One API for WhatsApp replies, SMS and email receipts
+
+[Run the three-channel Node.js example](./examples/whatsapp-sms-email/). A store replies to a WhatsApp question, sends an opted-in pickup text and emails a receipt for a confirmed payment. The app prepares a separate `POST /v1/messages` request for each customer. The tests use a fake fetch and need no account, API key or packages.
+
+```sh
+node --test examples/whatsapp-sms-email/messages.test.mjs
+```
+
 ## Delivery updates via WhatsApp or SMS
 
 [Run a Node.js delivery example](./examples/whatsapp-sms/) with one API, simulated webhooks and no account. Follow one order from a customer’s channel preference through a duplicate job, delivery and reply. See [what to do if WhatsApp times out](./examples/whatsapp-sms/retries.md) before considering SMS.
