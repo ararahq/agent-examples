@@ -41,3 +41,4 @@ See the AraraHQ guides for [WhatsApp](https://ararahq.io/guides/whatsapp) and [S
 - [Confirm channel consent before sending](./guides/confirm-channel-consent-before-sending.md)
 - [Detect a duplicate request after acceptance while preserving delivery status](./guides/duplicate-request-after-acceptance.md)
 - [Confirm last inbound time before WhatsApp send](./guides/confirm-last-inbound-time-before-whatsapp-send.md)
+- [Handle a conflicting acknowledgement on WhatsApp](./guides/handle-conflicting-acknowledgement-on-whatsapp.md)
